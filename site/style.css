@@ -6,3 +6,37 @@ main{max-width:1200px;padding:0 30px 45px;margin:auto}.hero{background:var(--nav
 .about{border-top:1px solid var(--line);margin-top:46px;padding:27px 0;display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center}.about p:last-child{line-height:1.85;font-size:13px;color:#63747a;margin:0}.about h2{font-size:21px}footer{padding:16px 30px 25px;border-top:1px solid var(--line);max-width:1200px;margin:auto;display:flex;justify-content:space-between;color:#7c898a;font-weight:650;font-size:12px}footer a{color:#087b80}
 @media(max-width:800px){.nav{height:66px;padding:0 18px}.nav nav{gap:15px}.nav nav a:last-child{display:none}main{padding:0 15px 30px}.hero{grid-template-columns:1fr;min-height:auto;border-radius:20px}.hero-text{padding:26px 26px 2px}.hero h1{font-size:55px}.hero h1 span{font-size:31px}.hero-copy{font-size:15px;line-height:1.6;margin:13px 0}.hero-art{height:210px}.hero-art:after{background:linear-gradient(180deg,#202c59 0%,transparent 23%)}.hero-art img{object-position:center}.dashboard,.history{margin-top:29px}.sectionhead h2{font-size:21px}.latest-grid{grid-template-columns:1fr 1fr;gap:10px}.sleep-card{grid-column:1/-1;padding:20px}.duration{font-size:40px}.times{gap:8px}.time-card{padding:12px;gap:7px}.time-icon{width:32px;height:32px;font-size:19px}.time-card strong{font-size:24px}.note-card{padding:14px}.note-card .note{font-size:20px}.note-card a{font-size:10px}.history-grid{grid-template-columns:1fr;gap:10px}.panel{padding:17px}.record{grid-template-columns:1fr 1fr;padding:12px}.record .comment{text-align:left}.about{display:block}.about p:last-child{margin-top:16px}footer{padding:17px 15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter div{transition:none}}
+
+/* 524's adopted poses are used for the lab's identity and observation bubble. */
+.brand {gap:8px;font-size:16px;font-weight:850}
+.brandmark {background:transparent;width:47px;height:46px;display:flex;align-items:center;justify-content:center;padding:1px}
+.brandmark img {display:block;width:100%;height:100%;object-fit:contain}
+.note-card {position:relative;overflow:hidden;justify-content:flex-start;background:#d8f0e9;padding:21px 20px 17px}
+.observer-dialog {display:flex;align-items:center;flex:1;gap:6px;min-height:128px;margin:7px 0 0}
+.observer {width:30%;max-width:112px;align-self:flex-end;object-fit:contain;flex-shrink:0;filter:drop-shadow(0px 3px 0px #15576a0f)}
+.bubble {position:relative;background:#fffef7;border:1px solid #c1d5cb;border-radius:17px;padding:12px 13px;flex:1;min-width:0;box-shadow:0 3px 0 #9ec9bd2d}
+.bubble::before {content:"";position:absolute;left:-7px;bottom:23px;width:12px;height:12px;background:#fffef7;border-left:1px solid #c1d5cb;border-bottom:1px solid #c1d5cb;transform:rotate(45deg)}
+.bubble .small {margin:0 0 6px;color:#527b78;font-weight:700;font-size:10px}
+.note-card .note {font-size:18px;line-height:1.45;margin:0;letter-spacing:-.02em}
+.note-card a {margin-top:13px;align-self:flex-end;font-size:11px}
+.archive-mascot {display:flex;align-items:center;gap:7px}
+.archive-mascot img {width:38px;height:60px;object-fit:contain;transform:rotate(-7deg)}
+.sectionhead h2 {position:relative}
+.sleep-card {border-color:#ead187}
+.calendar .day.recorded {background:#ffedac;border-color:#e4d38c;color:#365f5a}
+.dot {background:#ffedac;border:1px solid #e4d38c}
+.cal-nav button {background:#e5f2ef}
+@media(max-width:800px){
+  .brandmark{width:40px;height:40px}
+  .latest-grid{grid-template-columns:1fr}
+  .sleep-card{grid-column:auto}
+  .times{grid-template-columns:1fr 1fr;gap:10px}
+  .time-card{padding:13px 11px;min-width:0}
+  .note-card{padding:17px 19px;min-height:180px}
+  .observer-dialog{gap:12px;min-height:100px;margin-top:8px}
+  .observer{width:98px}
+  .note-card .note{font-size:18px}
+  .bubble{padding:15px 18px}
+  .note-card a{margin-top:10px}
+  .archive-mascot img{width:28px;height:44px}
+}
