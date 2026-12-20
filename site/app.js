@@ -26,10 +26,8 @@ function applyArt(img,r){
   img.src=art.src;
   img.alt=art.alt;
 }
-function renderLatest(latest,count){
-  $('count').textContent=`観察 ${count} 日`;
+function renderLatest(latest){
   if(!latest)return;
-  $('page-index').textContent=`観察日記 その ${count}`;
   $('latest-date').textContent=fmtDate(latest.date);
   $('latest-date').dateTime=latest.date;
   $('latest-weekday').textContent=weekday(latest.date);
@@ -110,7 +108,7 @@ function render(records){
   const ordered=[...records].sort((a,b)=>b.date.localeCompare(a.date));
   const map=new Map(ordered.map(r=>[r.date,r]));
   const today=jstDay(),latest=ordered[0];
-  renderLatest(latest,ordered.length);
+  renderLatest(latest);
   renderArchive(ordered);
   renderChart(ordered,map,today);
   renderCalendar(latest,map,today);

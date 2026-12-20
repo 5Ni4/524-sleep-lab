@@ -9,4 +9,4 @@
 
 「524の観察日記」は採用済みイラストのWeb用変換版を使用する。表紙は「524と風にふくらむシーツ」、日記には「床に溶ける524」「白いマグカップとひと休み」「ひらめいた524」を睡眠時間に応じて表示する。「524のポーズ」07B（cozy-side-lean）、03（big-hop）も使用する。
 
-手書き風の表示には Yomogi（SIL Open Font License 1.1）を使用。フォントとライセンスは `site/assets/fonts/` に同梱。
+表示には Zen Maru Gothic Medium（SIL Open Font License 1.1）を使用。フォントとライセンスは `site/assets/fonts/` に同梱。
