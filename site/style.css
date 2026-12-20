@@ -56,11 +56,9 @@ main { padding: 0 26px 30px; }
 .cover::after { content:""; position:absolute; inset:12px; border:1px dashed #f8f1c8aa; border-radius:5px 14px 16px 6px; pointer-events:none; }
 .cover-copy { position: relative; margin: 0; padding: 14px 25px 16px; background: #fffae8; border: 1px solid #d9d0ae; transform: rotate(-2deg); box-shadow: 2px 4px 0 #36696148; z-index:1; }
 .cover-copy::before { content:""; position:absolute; width:85px; height:20px; background:#e9d175bb; left:10px; top:-12px; transform: rotate(-7deg); }
-.cover-tag { margin: 0; font-size: 15px; letter-spacing: .08em; color: var(--red); }
-.cover h1 { margin: 6px 0 10px; font-size: clamp(34px,4.25vw,55px); font-weight: bold; line-height: 1.14; letter-spacing:-.065em; white-space: nowrap; }
-.cover h1 br { display:none; }
+.cover h1 { margin: 6px 0 10px; font-size: clamp(34px,4.25vw,55px); font-weight: bold; line-height: 1.14; letter-spacing:-.065em; text-wrap:balance; }
 .cover h1 span { color: #c47d2d; font-size: .9em; }
-.cover-note { font-size: 20px; margin: 3px 0 11px; line-height: 1.5; }
+.cover-note { font-size: 20px; margin: 3px 0 11px; line-height: 1.5; text-wrap:pretty; }
 .cover-start { display: block; border-top: 1px dashed #a8b8aa; padding-top: 8px; font-size: 15px; color: var(--pencil); }
 .cover-photo { position:relative; min-width:0; padding: 5px; }
 .photo-paper { padding:6px 6px 9px; background:#fffdf1; border:1px solid #c7c6aa; transform: rotate(4deg); box-shadow:2px 4px 0 #365d543f; position:relative; }
@@ -123,8 +121,7 @@ main { padding: 0 26px 30px; }
 .speech { padding-top:19px; transform:rotate(-2deg); }
 .comment-label { font-size:16px; margin:0 0 4px; color:var(--red); }
 #log-comment { margin:0 0 6px; padding-left:8px; border-left:2px solid #b87752; font-size:clamp(23px,2.5vw,28px); line-height:1.5; font-weight:bold; color:#a65b36; white-space:normal; overflow-wrap:anywhere; }
-.diary-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:6px; color:#596f65; font-size:16px; flex-wrap:wrap; }
-.signature { display:inline-block; color:#b46b3d; transform:rotate(-7deg); font-size:26px; font-weight:bold; border-bottom:2px solid #be8858; line-height:1; }
+.diary-footer { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:6px; color:#596f65; font-size:16px; flex-wrap:wrap; }
 .diary-footer a { text-decoration:underline; text-decoration-style:dotted; text-underline-offset:4px; font-size:14px; }
 .small,.chart-note { font-size:14px; color:#68766b; line-height:1.6; }
 .record-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
@@ -177,7 +174,7 @@ footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; 
   .cover { grid-template-columns:1fr; padding:22px 23px; gap:17px; }
   .cover-copy { padding:11px 15px 12px; }
   .cover h1 { font-size:clamp(30px,10.2vw,46px); }
-  .cover-note { font-size:18px; }
+  .cover-note { font-size:clamp(15px,4.6vw,18px); }
   .cover-start { font-size:13px; }
   .cover-photo { padding:0 20px; }
   .photo-paper span { font-size:15px; }
