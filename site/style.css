@@ -58,8 +58,8 @@ main { padding: 0 26px 30px; }
 .cover::after { content:""; position:absolute; inset:12px; border:1px dashed #f8f1c8aa; border-radius:5px 14px 16px 6px; pointer-events:none; }
 .cover-copy { position: relative; margin: 0; padding: 14px 25px 16px; background: #fffae8; border: 1px solid #d9d0ae; transform: rotate(-2deg); box-shadow: 2px 4px 0 #36696148; z-index:1; }
 .cover-copy::before { content:""; position:absolute; width:85px; height:20px; background:#e9d175bb; left:10px; top:-12px; transform: rotate(-7deg); }
-.cover h1 { margin: 6px 0 10px; font-size: clamp(34px,4.25vw,55px); font-weight: 500; line-height: 1.14; letter-spacing:-.065em; text-wrap:balance; }
-.cover h1 span { color: #c47d2d; font-size: .9em; }
+.cover h1 { margin: 6px 0 10px; font-size: clamp(34px,4.25vw,55px); font-weight: 500; line-height: 1.14; letter-spacing:.015em; text-wrap:balance; }
+.cover h1 span { color: #c47d2d; font-size: .9em; letter-spacing:.045em; margin-right:.08em; }
 .cover-note { font-size: 20px; margin: 3px 0 11px; line-height: 1.5; text-wrap:pretty; }
 .cover-start { display: block; border-top: 1px dashed #a8b8aa; padding-top: 8px; font-size: 15px; color: var(--pencil); }
 .cover-photo { position:relative; min-width:0; padding: 5px; }
