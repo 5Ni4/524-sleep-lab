@@ -3,49 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202b61">
-  <meta name="description" content="524がおカシラの睡眠を記録する、毎日の観察日誌。">
-  <title>524睡眠研究所 | 524 SLEEP LAB</title>
-  <link rel="stylesheet" href="style.css?v=20261220-2">
+  <meta name="theme-color" content="#f7f0de">
+  <meta name="description" content="524がおカシラの睡眠を記録する、まいにちの観察日記。">
+  <title>524の観察日記 | 524睡眠研究所</title>
+  <link rel="stylesheet" href="style.css?v=20261221-diary">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <script src="app.js?v=20261220-2" defer></script>
+  <script src="app.js?v=20261221-diary" defer></script>
 </head>
 <body>
-  <header class="nav"><a class="brand" href="./"><span class="brandmark"><img src="assets/524-observer.webp" width="47" height="43" alt="524"></span><span>睡眠研究所</span></a><nav><a href="#records">観察記録</a><a href="#about">研究所について</a></nav></header>
+  <header class="nav">
+    <a class="brand" href="./"><img src="assets/524-observer.webp" width="48" height="44" alt="524"> <span>524睡眠研究所</span></a>
+    <nav aria-label="メニュー"><a href="#latest">さいしんの日記</a><a href="#records">これまでの日記</a></nav>
+  </header>
   <main>
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-text">
-        <p class="lab">524 SLEEP LAB <span>✦</span></p>
-        <h1 id="title">524<br><span>睡眠研究所</span></h1>
-        <p class="hero-copy">524がおカシラの眠りを、<br>毎日こっそり観察するよ。</p>
-        <span class="start">観察開始　2026.12.20</span>
+    <section class="cover" aria-labelledby="title">
+      <div class="cover-copy">
+        <p class="cover-tag"><span class="stamp-star">✦</span> 524 SLEEP LAB</p>
+        <h1 id="title"><span>524の</span><br>観察日記</h1>
+        <p class="cover-note">おカシラのねむりを<br>524がまいにち観察するよ</p>
+        <span class="cover-start">2026.12.20 〜</span>
       </div>
-      <div class="hero-art"><img src="assets/sleeping-524.webp" alt="星空の下、雲のふとんで眠る524"></div>
+      <div class="cover-photo">
+        <div class="photo-paper"><img src="assets/diary-cover.webp" alt="風にふくらむシーツのそばで、顔をのぞかせる524" width="1280" height="800"><span>おカシラ、ちゃんとねてる？</span></div>
+        <img class="cover-mascot" src="assets/524-hop.webp" width="94" height="151" alt="">
+      </div>
     </section>
-    <section class="dashboard" aria-labelledby="latest-title">
-      <div class="sectionhead"><div><p class="eyebrow">LATEST RECORD</p><h2 id="latest-title">さいしんの観察</h2></div><span class="pill"><i></i><span id="latest-date">記録を取得中</span></span></div>
-      <div class="latest-grid">
-        <article class="sleep-card"><p class="metric-label">💤 ねむった時間</p><div id="duration" class="duration">—</div><div class="meter"><div id="meter-bar"></div></div><p id="observation" class="observation">—</p></article>
-        <div class="times"><article class="time-card"><div class="time-icon moon">☾</div><div><p class="metric-label">ねた</p><strong id="start">—</strong><p class="small" id="sleep-date"></p></div></article><article class="time-card"><div class="time-icon sun">☀</div><div><p class="metric-label">おきた</p><strong id="end">—</strong><p class="small" id="wake-date"></p></div></article></div>
-        <article class="note-card">
-          <p class="eyebrow">OBSERVATION NOTE</p>
-          <div class="observer-dialog">
-            <img class="observer" src="assets/524-observer.webp" width="100" height="92" alt="観察員524">
-            <div class="bubble"><p class="small">524からひとこと</p><p class="note" id="log-comment">—</p></div>
+    <section id="latest" class="latest" aria-labelledby="latest-title">
+      <div class="section-heading"><div><p class="kicker">LATEST PAGE</p><h2 id="latest-title">さいしんの日記</h2></div><span class="page-count" id="count">—</span></div>
+      <article class="notebook" aria-label="さいしんの観察日記">
+        <div class="notebook-binding" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="notebook-body">
+          <div class="diary-heading">
+            <div><span class="diary-index" id="page-index">観察記録</span><h3><time id="latest-date">記録を取得中</time><span id="latest-weekday" class="weekday-tag"></span></h3></div>
+            <img class="observer-seal" src="assets/524-observer.webp" width="68" height="63" alt="観察員524">
           </div>
-          <a id="post-link" href="https://x.com/524_party" rel="noreferrer">X で観察記録を見る ↗</a>
-        </article>
-      </div>
+          <div class="diary-spread">
+            <div class="sleep-details">
+              <div class="written-row"><span class="written-icon night">☾</span><div><p>ねた</p><strong id="start">—</strong><small id="sleep-date"></small></div></div>
+              <div class="written-row"><span class="written-icon day">☀</span><div><p>おきた</p><strong id="end">—</strong><small id="wake-date"></small></div></div>
+              <div class="total-note"><span>ねむった時間</span><strong id="duration">—</strong><p>Fitbitの計測記録</p></div>
+            </div>
+            <div class="diary-illustration">
+              <div class="illustration-paper"><img id="diary-art" src="assets/diary-coffee.webp" width="640" height="640" alt="524がひと休みするイラスト"></div>
+              <div class="speech"><img src="assets/524-observer.webp" width="50" height="46" alt=""><p id="log-comment">—</p></div>
+            </div>
+          </div>
+          <div class="diary-footer"><span>観察員 524 <span aria-hidden="true">✦</span></span><a id="post-link" href="https://x.com/524_party" rel="noreferrer">#524睡眠研究所 ↗</a></div>
+        </div>
+      </article>
     </section>
-    <section class="history" id="records">
-      <div class="sectionhead"><div><p class="eyebrow">SLEEP HISTORY</p><h2>まいにちの観察記録</h2></div><span class="archive-mascot"><img src="assets/524-hop.webp" width="38" height="60" alt=""><span class="pill" id="count">—</span></span></div>
+    <section class="history" id="records" aria-labelledby="records-title">
+      <div class="section-heading"><div><p class="kicker">DIARY ARCHIVE</p><h2 id="records-title">これまでの日記</h2></div><span class="small">新しいページから</span></div>
+      <div id="record-list" class="record-list"></div>
+    </section>
+    <section class="backlook" aria-labelledby="backlook-title">
+      <div class="section-heading"><div><p class="kicker">LOOK BACK</p><h2 id="backlook-title">ねむりのふりかえり</h2></div><img class="tiny-hop" src="assets/524-hop.webp" width="36" height="58" alt=""></div>
       <div class="history-grid">
-        <article class="panel"><h3>今週のねむり</h3><p class="small">直近7日間の睡眠時間</p><div id="chart" class="chart" role="img" aria-label="睡眠時間の推移"></div><p class="chart-note">記録がない日は空欄</p></article>
-        <article class="panel"><h3>観察カレンダー</h3><div class="cal-nav"><button id="prev" aria-label="前の月">‹</button><strong id="month">—</strong><button id="next" aria-label="次の月">›</button></div><div class="calendar" id="calendar"></div><p class="chart-note"><span class="dot"></span> 記録あり</p></article>
+        <article class="panel"><h3>7日間のねむり</h3><div id="chart" class="chart" role="img" aria-label="睡眠時間の推移"></div><p class="chart-note">記録がない日は空欄</p></article>
+        <article class="panel"><h3>日記のカレンダー</h3><div class="cal-nav"><button id="prev" aria-label="前の月">‹</button><strong id="month">—</strong><button id="next" aria-label="次の月">›</button></div><div class="calendar" id="calendar"></div><p class="chart-note"><span class="dot"></span> 日記あり</p></article>
       </div>
-      <div class="sectionhead listhead"><h3>すべての記録</h3><span class="small">新しい順</span></div><div id="record-list" class="record-list"></div>
     </section>
-    <section class="about" id="about"><div><p class="eyebrow">ABOUT THIS LAB</p><h2>どんな研究所？</h2></div><p>524が、おカシラの生活を観察する研究所です。Fitbitで計測した主な睡眠を毎日記録します。時刻は日本時間、睡眠時間は端末の推定値です。</p></section>
+    <section class="about" id="about">
+      <img src="assets/524-observer.webp" width="92" height="85" alt="観察員524">
+      <div><h2>この日記について</h2><p>524がおカシラの生活を観察する、睡眠研究所の日記です。Fitbitで計測した主な睡眠を記録しています。時刻は日本時間、睡眠時間は端末の推定値です。</p></div>
+    </section>
   </main>
   <footer><span>524睡眠研究所</span><a href="https://x.com/hashtag/524睡眠研究所" rel="noreferrer">#524睡眠研究所 ↗</a></footer>
 </body>
