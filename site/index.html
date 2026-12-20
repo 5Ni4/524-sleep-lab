@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#202b61">
   <meta name="description" content="524がおカシラの睡眠を記録する、毎日の観察日誌。">
   <title>524睡眠研究所 | 524 SLEEP LAB</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261220-2">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <script src="app.js" defer></script>
+  <script src="app.js?v=20261220-2" defer></script>
 </head>
 <body>
-  <header class="nav"><a class="brand" href="./"><span class="brandmark"><img src="assets/524-observer.webp" alt="524"></span><span>睡眠研究所</span></a><nav><a href="#records">観察記録</a><a href="#about">研究所について</a></nav></header>
+  <header class="nav"><a class="brand" href="./"><span class="brandmark"><img src="assets/524-observer.webp" width="47" height="43" alt="524"></span><span>睡眠研究所</span></a><nav><a href="#records">観察記録</a><a href="#about">研究所について</a></nav></header>
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-text">
@@ -30,7 +30,7 @@
         <article class="note-card">
           <p class="eyebrow">OBSERVATION NOTE</p>
           <div class="observer-dialog">
-            <img class="observer" src="assets/524-observer.webp" alt="観察員524">
+            <img class="observer" src="assets/524-observer.webp" width="100" height="92" alt="観察員524">
             <div class="bubble"><p class="small">524からひとこと</p><p class="note" id="log-comment">—</p></div>
           </div>
           <a id="post-link" href="https://x.com/524_party" rel="noreferrer">X で観察記録を見る ↗</a>
@@ -38,7 +38,7 @@
       </div>
     </section>
     <section class="history" id="records">
-      <div class="sectionhead"><div><p class="eyebrow">SLEEP HISTORY</p><h2>まいにちの観察記録</h2></div><span class="archive-mascot"><img src="assets/524-hop.webp" alt=""><span class="pill" id="count">—</span></span></div>
+      <div class="sectionhead"><div><p class="eyebrow">SLEEP HISTORY</p><h2>まいにちの観察記録</h2></div><span class="archive-mascot"><img src="assets/524-hop.webp" width="38" height="60" alt=""><span class="pill" id="count">—</span></span></div>
       <div class="history-grid">
         <article class="panel"><h3>今週のねむり</h3><p class="small">直近7日間の睡眠時間</p><div id="chart" class="chart" role="img" aria-label="睡眠時間の推移"></div><p class="chart-note">記録がない日は空欄</p></article>
         <article class="panel"><h3>観察カレンダー</h3><div class="cal-nav"><button id="prev" aria-label="前の月">‹</button><strong id="month">—</strong><button id="next" aria-label="次の月">›</button></div><div class="calendar" id="calendar"></div><p class="chart-note"><span class="dot"></span> 記録あり</p></article>
