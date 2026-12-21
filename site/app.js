@@ -37,10 +37,6 @@ function renderLatest(latest){
   $('sleep-date').textContent=shortDate(latest.startDate);
   $('wake-date').textContent=shortDate(latest.date);
   applyArt($('diary-art'),latest);
-  if(latest.post){
-    $('post-link').href=latest.post;
-    $('post-link').textContent='この日のポスト ↗';
-  }
 }
 function renderArchive(records){
   const list=$('record-list');
@@ -57,7 +53,6 @@ function renderArchive(records){
     const date=el('time','date',fmtDate(r.date)+' '+weekday(r.date));
     date.dateTime=r.date;
     body.append(date,el('span','hours',`🌙 ${r.start}　☀️ ${r.end}`),el('strong','',`💤 ${formatMinutes(r.minutes)}`));
-    if(r.post){const link=el('a','post','この日のポスト ↗');link.href=r.post;link.rel='noreferrer';body.append(link)}
     row.append(photo,body);
     list.append(row);
   }

@@ -116,8 +116,6 @@ main { padding: 0 26px 30px; }
 .illustration-paper { padding:6px 6px 8px; background:#fffef2; border:1px solid #d0c9af; transform:rotate(5deg); box-shadow:2px 5px 0 #b8b19a53; position:relative; }
 .illustration-paper::before { content:""; height:19px; width:83px; background:#e3ce75b5; position:absolute; z-index:1; top:-10px; left:calc(50% - 40px); transform:rotate(-10deg); }
 .illustration-paper img { width:100%; aspect-ratio:1.26; object-fit:cover; }
-.diary-footer { display:flex; justify-content:flex-end; align-items:center; gap:10px; padding-top:6px; color:#596f65; font-size:16px; flex-wrap:wrap; }
-.diary-footer a { text-decoration:underline; text-decoration-style:dotted; text-underline-offset:4px; font-size:14px; }
 .chart-note { font-size:14px; color:#68766b; line-height:1.6; }
 .record-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px; }
 .record {
@@ -132,7 +130,6 @@ main { padding: 0 26px 30px; }
 .record .date { display:block; font-size:20px; font-weight:500; color:var(--ink); }
 .record .hours { display:block; font-size:17px; color:var(--pencil); margin-top:5px; }
 .record strong { font-size:20px; background:linear-gradient(transparent 56%,#f8dc7e9e 56%); }
-.record .post { display:inline-block; font-size:13px; margin-top:5px; text-decoration:underline dotted; text-underline-offset:3px; }
 .tiny-hop { width:36px; }
 .history-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:17px; }
 .panel { padding:20px; background:#fffdf1; border:1px solid #c4baa0; border-radius:4px 8px 9px 5px; box-shadow:2px 4px 0 #c9c2a7; }
@@ -206,8 +203,6 @@ footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; 
   .total-note span { font-size:20px; }
   .total-note strong { font-size:57px; }
   .diary-illustration { max-width:290px; padding:7px 15px 1px; }
-  .diary-footer { font-size:14px; }
-  .diary-footer a { font-size:12px; }
   .record-list,.history-grid { grid-template-columns:1fr; }
   .record { grid-template-columns:74px minmax(0,1fr); gap:13px; padding:15px 12px; }
   .record .hours { font-size:15px; }
