@@ -153,7 +153,7 @@ main { padding: 0 26px 30px; }
 .medium { --mark-fill:#fde49f; --mark-border:#d7af57; --mark-ink:#7e6136; }
 .short { --mark-fill:#f3b7a9; --mark-border:#c97868; --mark-ink:#873e34; }
 .calendar .day.daytime::after, .legend-dot.daytime::after {
-  content:"☀︎";
+  content:"🌀";
   display:grid;
   place-items:center;
   width:16px;
@@ -161,8 +161,8 @@ main { padding: 0 26px 30px; }
   color:#8c6498;
   background:#fffdf1;
   border-radius:50%;
-  font-family:system-ui,sans-serif;
-  font-size:15px;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:12px;
   line-height:1;
   font-weight:600;
 }
