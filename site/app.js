@@ -75,6 +75,21 @@ function renderChart(records,map,today){
     chart.append(column);
   }
 }
+function calendarStatus(record){
+  const duration=record.minutes;
+  const level=duration<360?'short':duration<420?'medium':'enough';
+  const start=Date.parse(record.startDate+'T'+record.start+':00Z');
+  const end=Date.parse(record.date+'T'+record.end+':00Z');
+  const hour=60*60*1000;
+  let daylight=0;
+  // Both timestamps are interpreted on the same local clock for overlap calculation.
+  if(Number.isFinite(start)&&Number.isFinite(end)&&end>start){
+    for(let midnight=Math.floor(start/(24*hour))*24*hour;midnight<end;midnight+=24*hour){
+      daylight+=Math.max(0,Math.min(end,midnight+18*hour)-Math.max(start,midnight+6*hour));
+    }
+  }
+  return {level,daytime:end>start&&daylight>=(end-start)/2};
+}
 function renderCalendar(latest,map,today){
   let month=(latest?.date||today).slice(0,7);
   const currentMonth=today.slice(0,7);
@@ -93,7 +108,16 @@ function renderCalendar(latest,map,today){
     for(let n=1;n<=new Date(Date.UTC(y,m,0)).getUTCDate();n++){
       const date=month+'-'+String(n).padStart(2,'0'),r=map.get(date);
       const node=el(r?'a':'span','day'+(r?' recorded':'')+(date===today?' today':''),n);
-      if(r){node.href='#day-'+date;node.setAttribute('aria-label',`${date} 睡眠 ${formatMinutes(r.minutes)}`)}
+      if(r){
+        const status=calendarStatus(r);
+        node.classList.add(status.level);
+        if(status.daytime)node.classList.add('daytime');
+        const timing=status.daytime?'、昼夜逆転ぎみ':'';
+        const description=`${date} 睡眠 ${formatMinutes(r.minutes)}${timing}`;
+        node.href='#day-'+date;
+        node.setAttribute('aria-label',description);
+        node.title=description;
+      }
       c.append(node);
     }
     $('prev').disabled=month<=firstMonth;
