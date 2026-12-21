@@ -107,7 +107,7 @@ function renderCalendar(latest,map,today){
         const status=calendarStatus(r);
         node.classList.add(status.level);
         if(status.daytime)node.classList.add('daytime');
-        const timing=status.daytime?'、昼のねむり':'';
+        const timing=status.daytime?'、昼夜逆転ぎみ':'';
         const description=`${date} 睡眠 ${formatMinutes(r.minutes)}${timing}`;
         node.href='#day-'+date;
         node.setAttribute('aria-label',description);
