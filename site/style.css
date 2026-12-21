@@ -161,6 +161,7 @@ main { padding: 0 26px 30px; }
 .about img { width:64px; flex-shrink:0; }
 .about h2 { margin:0 0 7px; font-size:22px; }
 .about p { margin:0; font-size:16px; line-height:1.7; color:#526d64; }
+.about .about-source { margin-top:5px; font-size:12px; }
 footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; border-top:1px solid #bcb393; padding:16px 26px 24px; color:#526b62; font-size:14px; }
 @media (max-width:760px) {
   .nav { padding:10px 13px; gap:8px; }
