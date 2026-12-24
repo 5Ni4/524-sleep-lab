@@ -6,6 +6,15 @@
     "end": "09:36",
     "minutes": 166,
     "comment": "ひとじゃないやん 👽",
+    "sessions": [
+      {
+        "startDate": "2026-12-20",
+        "start": "06:41",
+        "end": "09:36",
+        "minutes": 166,
+        "kind": "main"
+      }
+    ],
     "post": "https://x.com/524_party/status/2134459845835440616"
   },
   {
@@ -14,7 +23,16 @@
     "start": "04:02",
     "end": "11:02",
     "minutes": 380,
-    "comment": "ぼちぼちやん 🙂"
+    "comment": "ぼちぼちやん 🙂",
+    "sessions": [
+      {
+        "startDate": "2026-12-21",
+        "start": "04:02",
+        "end": "11:02",
+        "minutes": 380,
+        "kind": "main"
+      }
+    ]
   },
   {
     "date": "2026-12-22",
@@ -22,15 +40,40 @@
     "start": "02:52",
     "end": "08:14",
     "minutes": 314,
-    "comment": "あかんやん 🫠"
+    "comment": "あかんやん 🫠",
+    "sessions": [
+      {
+        "startDate": "2026-12-22",
+        "start": "02:52",
+        "end": "08:14",
+        "minutes": 314,
+        "kind": "main"
+      }
+    ]
   },
   {
     "date": "2026-12-23",
     "startDate": "2026-12-22",
     "start": "23:13",
-    "end": "11:36",
-    "minutes": 576,
-    "comment": "やればできるやん 👏"
+    "end": "19:38",
+    "minutes": 659,
+    "comment": "やればできるやん 👏",
+    "sessions": [
+      {
+        "startDate": "2026-12-22",
+        "start": "23:13",
+        "end": "11:36",
+        "minutes": 576,
+        "kind": "main"
+      },
+      {
+        "startDate": "2026-12-23",
+        "start": "17:48",
+        "end": "19:38",
+        "minutes": 83,
+        "kind": "nap"
+      }
+    ]
   },
   {
     "date": "2026-12-24",
@@ -38,6 +81,15 @@
     "start": "03:15",
     "end": "08:57",
     "minutes": 306,
-    "comment": "あかんやん 🫠"
+    "comment": "あかんやん 🫠",
+    "sessions": [
+      {
+        "startDate": "2026-12-24",
+        "start": "03:15",
+        "end": "08:57",
+        "minutes": 306,
+        "kind": "main"
+      }
+    ]
   }
 ]
