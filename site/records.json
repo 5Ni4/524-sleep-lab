@@ -79,9 +79,9 @@
     "date": "2026-12-24",
     "startDate": "2026-12-24",
     "start": "03:15",
-    "end": "08:57",
-    "minutes": 306,
-    "comment": "あかんやん 🫠",
+    "end": "16:43",
+    "minutes": 502,
+    "comment": "ええやん ✨",
     "sessions": [
       {
         "startDate": "2026-12-24",
@@ -89,6 +89,13 @@
         "end": "08:57",
         "minutes": 306,
         "kind": "main"
+      },
+      {
+        "startDate": "2026-12-24",
+        "start": "13:17",
+        "end": "16:43",
+        "minutes": 196,
+        "kind": "sleep"
       }
     ]
   }
