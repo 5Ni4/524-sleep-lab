@@ -239,3 +239,30 @@ footer { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; 
   .total-note strong { font-size:48px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Sleep episodes: distinct recorded intervals, not continuous time asleep. */
+.sleep-sessions { margin:10px 0 0; padding:12px 0 3px; border-top:1px dashed #a8b8aa; }
+.sessions-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:3px 12px; color:var(--ink); font-size:20px; }
+.sessions-heading small,.sessions-note { font-size:12px; color:var(--pencil); }
+.sessions-note { margin:0; }
+.session-timeline { height:17px; margin-top:10px; position:relative; border:1px solid #b8c5b5; border-radius:7px; background:#e4e8d9; overflow:hidden; }
+.session-block { position:absolute; height:100%; top:0; background:#689d94; border-radius:3px; }
+.session-block.nap { background:#c89950; }
+.session-axis { display:flex; justify-content:space-between; font-size:12px; color:var(--pencil); }
+.session-list { list-style:none; padding:0; margin:7px 0 0; }
+.session-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:4px 10px; align-items:baseline; padding:4px 0; font-size:15px; border-bottom:1px dotted #c1cdbd; }
+.session-kind { color:#526d64; font-size:.88em; }
+.session-time { white-space:normal; overflow-wrap:anywhere; }
+.session-length { white-space:nowrap; color:var(--ink); }
+.archive-sessions .sessions-heading { font-size:15px; margin-top:5px; }
+.archive-sessions .sessions-heading small { display:none; }
+.archive-sessions .session-row { font-size:13px; gap:3px 6px; }
+.calendar .session-count,.legend-split { display:grid; place-items:center; min-width:15px; height:15px; padding:0 3px; background:#254f55; color:#fffdf1; font: 11px/1 var(--hand); border-radius:7px; }
+.calendar .session-count { position:absolute; bottom:-4px; right:-4px; }
+.calendar .day.recorded { margin-bottom:3px; }
+@media(max-width:420px) {
+  .session-row { font-size:13px; gap:3px 6px; }
+  .archive-sessions .session-row { grid-template-columns:auto minmax(0,1fr); }
+  .archive-sessions .session-length { grid-column:2; }
+  .written-row p { font-size:clamp(17px,4.8vw,22px); }
+}

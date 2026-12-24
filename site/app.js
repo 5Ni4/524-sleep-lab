@@ -26,6 +26,60 @@ function applyArt(img,r){
   img.src=art.src;
   img.alt=art.alt;
 }
+// Old records only contain the previously published primary interval.
+function sleepSessions(r){
+  return Array.isArray(r.sessions)&&r.sessions.length?r.sessions:[{
+    startDate:r.startDate,start:r.start,end:r.end,minutes:r.minutes,kind:'main'
+  }];
+}
+const stamp=(day,time)=>Date.parse(day+'T'+time+':00Z');
+function sessionLabel(s,r){
+  const start=s.startDate===r.date?s.start:shortDate(s.startDate)+' '+s.start;
+  return start+' 〜 '+s.end;
+}
+function renderSessions(container,r,compact=false){
+  const sessions=sleepSessions(r);
+  container.replaceChildren();
+  if(!r.sessions){
+    if(!compact)container.append(el('p','sessions-note','主睡眠のみの記録（分割データの反映待ち）'));
+    return;
+  }
+  const title=el('div','sessions-heading');
+  title.append(el('span','',sessions.length+'回のねむり'),el('small','','起床日で集計'));
+  container.append(title);
+  if(!compact&&sessions.length>1){
+    const begin=stamp(sessions[0].startDate,sessions[0].start);
+    const end=stamp(r.date,sessions.at(-1).end);
+    const span=end-begin;
+    if(span>0){
+      const timeline=el('div','session-timeline');
+      timeline.setAttribute('role','img');
+      timeline.setAttribute('aria-label','記録された睡眠区間：'+sessions.map(s=>sessionLabel(s,r)).join('、'));
+      for(const session of sessions){
+        const a=stamp(session.startDate,session.start),b=stamp(r.date,session.end);
+        if(Number.isFinite(a)&&Number.isFinite(b)&&b>a){
+          const part=el('span','session-block'+(session.kind==='nap'?' nap':''));
+          part.style.left=100*(a-begin)/span+'%';
+          part.style.width=100*(b-a)/span+'%';
+          part.title=sessionLabel(session,r);
+          timeline.append(part);
+        }
+      }
+      container.append(timeline);
+      const axis=el('div','session-axis');
+      axis.append(el('span','',sessionLabel(sessions[0],r).split(' 〜 ')[0]),el('span','',sessions.at(-1).end));
+      container.append(axis);
+    }
+  }
+  const list=el('ul','session-list');
+  for(const [index,session] of sessions.entries()){
+    const row=el('li','session-row');
+    const kind=session.kind==='nap'?'昼寝':session.kind==='main'?'主睡眠':'睡眠';
+    row.append(el('span','session-kind',sessions.length>1?(index+1)+'. '+kind:kind),el('span','session-time',sessionLabel(session,r)),el('span','session-length',formatMinutes(session.minutes)));
+    list.append(row);
+  }
+  container.append(list);
+}
 function renderLatest(latest){
   if(!latest)return;
   $('latest-date').textContent=fmtDate(latest.date);
@@ -36,6 +90,11 @@ function renderLatest(latest){
   $('end').textContent=latest.end;
   $('sleep-date').textContent=shortDate(latest.startDate);
   $('wake-date').textContent=shortDate(latest.date);
+  const multiple=sleepSessions(latest).length>1;
+  $('start-label').textContent=multiple?'最初にねた':'ねた';
+  $('end-label').textContent=multiple?'最後におきた':'おきた';
+  $('total-label').textContent=multiple?'合計のねむり':'ねむった時間';
+  renderSessions($('latest-sessions'),latest);
   applyArt($('diary-art'),latest);
 }
 function renderArchive(records){
@@ -52,7 +111,14 @@ function renderArchive(records){
     const body=el('div','record-body');
     const date=el('time','date',fmtDate(r.date)+' '+weekday(r.date));
     date.dateTime=r.date;
-    body.append(date,el('span','hours',`🌙 ${r.start}　☀️ ${r.end}`),el('strong','',`💤 ${formatMinutes(r.minutes)}`));
+    body.append(date);
+    if(!r.sessions)body.append(el('span','hours',`🌙 ${r.start}　☀️ ${r.end}`));
+    body.append(el('strong','',`💤 ${formatMinutes(r.minutes)}`));
+    if(r.sessions){
+      const details=el('div','archive-sessions');
+      renderSessions(details,r,true);
+      body.append(details);
+    }
     row.append(photo,body);
     list.append(row);
   }
@@ -73,17 +139,17 @@ function renderChart(records,map,today){
 function calendarStatus(record){
   const duration=record.minutes;
   const level=duration<360?'short':duration<420?'medium':'enough';
-  const start=Date.parse(record.startDate+'T'+record.start+':00Z');
-  const end=Date.parse(record.date+'T'+record.end+':00Z');
   const hour=60*60*1000;
-  let daylight=0;
-  // Both timestamps are interpreted on the same local clock for overlap calculation.
-  if(Number.isFinite(start)&&Number.isFinite(end)&&end>start){
+  let daylight=0,intervals=0;
+  for(const session of sleepSessions(record)){
+    const start=stamp(session.startDate,session.start),end=stamp(record.date,session.end);
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)continue;
+    intervals+=end-start;
     for(let midnight=Math.floor(start/(24*hour))*24*hour;midnight<end;midnight+=24*hour){
       daylight+=Math.max(0,Math.min(end,midnight+18*hour)-Math.max(start,midnight+6*hour));
     }
   }
-  return {level,daytime:end>start&&daylight>=(end-start)/2};
+  return {level,daytime:intervals>0&&daylight>=intervals/2};
 }
 function renderCalendar(latest,map,today){
   let month=(latest?.date||today).slice(0,7);
@@ -108,7 +174,9 @@ function renderCalendar(latest,map,today){
         node.classList.add(status.level);
         if(status.daytime)node.classList.add('daytime');
         const timing=status.daytime?'、昼夜逆転ぎみ':'';
-        const description=`${date} 睡眠 ${formatMinutes(r.minutes)}${timing}`;
+        const count=sleepSessions(r).length;
+        if(count>1)node.append(el('span','session-count',String(count)));
+        const description=`${date} 睡眠 ${formatMinutes(r.minutes)}${count>1?'、'+count+'回':''}${timing}`;
         node.href='#day-'+date;
         node.setAttribute('aria-label',description);
         node.title=description;

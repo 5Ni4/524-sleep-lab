@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#f7f0de">
   <meta name="description" content="524がおカシラの睡眠を記録する、まいにちの観察日記。">
   <title>524の観察日記 | 524睡眠研究所</title>
-  <link rel="stylesheet" href="style.css?v=20261222-swirl-sticker">
+  <link rel="stylesheet" href="style.css?v=20261224-sleep-sessions">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <script src="app.js?v=20261222-swirl-sticker" defer></script>
+  <script src="app.js?v=20261224-sleep-sessions" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -38,14 +38,15 @@
           </div>
           <div class="diary-spread">
             <div class="sleep-details">
-              <div class="written-row"><span class="written-icon night" aria-hidden="true">☾</span><div><p>ねた</p><strong id="start">—</strong><small id="sleep-date"></small></div></div>
-              <div class="written-row"><span class="written-icon day" aria-hidden="true">☀</span><div><p>おきた</p><strong id="end">—</strong><small id="wake-date"></small></div></div>
-              <div class="total-note"><span>ねむった時間</span><strong id="duration">—</strong></div>
+              <div class="written-row"><span class="written-icon night" aria-hidden="true">☾</span><div><p id="start-label">ねた</p><strong id="start">—</strong><small id="sleep-date"></small></div></div>
+              <div class="written-row"><span class="written-icon day" aria-hidden="true">☀</span><div><p id="end-label">おきた</p><strong id="end">—</strong><small id="wake-date"></small></div></div>
+              <div class="total-note"><span id="total-label">ねむった時間</span><strong id="duration">—</strong></div>
             </div>
             <div class="diary-illustration">
               <div class="illustration-paper"><img id="diary-art" src="assets/diary-coffee.webp" width="640" height="640" alt="524がひと休みするイラスト"></div>
             </div>
           </div>
+          <div id="latest-sessions" class="sleep-sessions"></div>
         </div>
       </article>
     </section>
@@ -62,12 +63,13 @@
           <span><i class="legend-dot medium"></i>6〜7時間未満</span>
           <span><i class="legend-dot short"></i>6時間未満</span>
           <span><i class="legend-dot daytime"></i>昼夜逆転ぎみ</span>
-        </div><p class="chart-note timing-note">睡眠時間帯の半分以上が6〜18時の日</p></article>
+          <span><i class="legend-split">2</i>睡眠回数（2回以上）</span>
+        </div><p class="chart-note timing-note">記録された睡眠区間の半分以上が6〜18時の日</p></article>
       </div>
     </section>
     <section class="about" id="about">
       <img src="assets/524-observer.webp" width="92" height="85" alt="観察員524">
-      <div><h2>この日記のこと</h2><p>おカシラが全然寝ない日があるので、睡眠記録を大公開してしまおうと思ってつくったよ</p><p class="about-source">記録はFitbitの推定値、時刻は日本時間です。</p></div>
+      <div><h2>この日記のこと</h2><p>おカシラが全然寝ない日があるので、睡眠記録を大公開してしまおうと思ってつくったよ</p><p class="about-source">記録はFitbitの推定値、時刻は日本時間です。睡眠区間は起床日ごとに集計し、昼寝も含みます。未計測の睡眠は表示されません。</p></div>
     </section>
   </main>
   <footer><span>524睡眠研究所</span><a href="https://x.com/hashtag/524睡眠研究所" rel="noreferrer">#524睡眠研究所 ↗</a></footer>
