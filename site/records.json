@@ -98,5 +98,22 @@
         "kind": "sleep"
       }
     ]
+  },
+  {
+    "date": "2026-12-25",
+    "startDate": "2026-12-25",
+    "start": "11:10",
+    "end": "15:25",
+    "minutes": 213,
+    "comment": "まだねむいやん 🥱",
+    "sessions": [
+      {
+        "startDate": "2026-12-25",
+        "start": "11:10",
+        "end": "15:25",
+        "minutes": 213,
+        "kind": "main"
+      }
+    ]
   }
 ]
