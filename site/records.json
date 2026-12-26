@@ -115,5 +115,22 @@
         "kind": "main"
       }
     ]
+  },
+  {
+    "date": "2026-12-26",
+    "startDate": "2026-12-26",
+    "start": "02:10",
+    "end": "07:02",
+    "minutes": 281,
+    "comment": "あかんやん 🫠",
+    "sessions": [
+      {
+        "startDate": "2026-12-26",
+        "start": "02:10",
+        "end": "07:02",
+        "minutes": 281,
+        "kind": "main"
+      }
+    ]
   }
 ]
