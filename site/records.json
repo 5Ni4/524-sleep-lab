@@ -139,5 +139,22 @@
         "kind": "nap"
       }
     ]
+  },
+  {
+    "date": "2026-12-27",
+    "startDate": "2026-12-27",
+    "start": "04:03",
+    "end": "09:28",
+    "minutes": 228,
+    "comment": "まだねむいやん 🥱",
+    "sessions": [
+      {
+        "startDate": "2026-12-27",
+        "start": "04:03",
+        "end": "09:28",
+        "minutes": 228,
+        "kind": "main"
+      }
+    ]
   }
 ]
