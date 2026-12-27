@@ -144,16 +144,23 @@
     "date": "2026-12-27",
     "startDate": "2026-12-27",
     "start": "04:03",
-    "end": "09:28",
-    "minutes": 228,
-    "comment": "まだねむいやん 🥱",
+    "end": "17:34",
+    "minutes": 428,
+    "comment": "やればできるやん 👏",
     "sessions": [
       {
         "startDate": "2026-12-27",
         "start": "04:03",
-        "end": "09:28",
-        "minutes": 228,
+        "end": "12:10",
+        "minutes": 361,
         "kind": "main"
+      },
+      {
+        "startDate": "2026-12-27",
+        "start": "14:58",
+        "end": "17:34",
+        "minutes": 67,
+        "kind": "nap"
       }
     ]
   }
