@@ -163,5 +163,22 @@
         "kind": "nap"
       }
     ]
+  },
+  {
+    "date": "2026-12-28",
+    "startDate": "2026-12-28",
+    "start": "03:20",
+    "end": "03:44",
+    "minutes": 24,
+    "comment": "ひとじゃないやん 👽",
+    "sessions": [
+      {
+        "startDate": "2026-12-28",
+        "start": "03:20",
+        "end": "03:44",
+        "minutes": 24,
+        "kind": "main"
+      }
+    ]
   }
 ]
