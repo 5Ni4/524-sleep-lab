@@ -168,15 +168,15 @@
     "date": "2026-12-28",
     "startDate": "2026-12-28",
     "start": "03:20",
-    "end": "09:42",
-    "minutes": 326,
-    "comment": "あかんやん 🫠",
+    "end": "10:38",
+    "minutes": 377,
+    "comment": "まあまあやん 😐",
     "sessions": [
       {
         "startDate": "2026-12-28",
         "start": "03:20",
-        "end": "09:42",
-        "minutes": 326,
+        "end": "10:38",
+        "minutes": 377,
         "kind": "main"
       }
     ]
