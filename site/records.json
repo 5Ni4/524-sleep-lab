@@ -180,5 +180,22 @@
         "kind": "main"
       }
     ]
+  },
+  {
+    "date": "2026-12-29",
+    "startDate": "2026-12-29",
+    "start": "02:48",
+    "end": "09:37",
+    "minutes": 295,
+    "comment": "まだねむいやん 🥱",
+    "sessions": [
+      {
+        "startDate": "2026-12-29",
+        "start": "02:48",
+        "end": "09:37",
+        "minutes": 295,
+        "kind": "main"
+      }
+    ]
   }
 ]
