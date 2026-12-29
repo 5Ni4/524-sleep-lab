@@ -185,9 +185,9 @@
     "date": "2026-12-29",
     "startDate": "2026-12-29",
     "start": "02:48",
-    "end": "09:37",
-    "minutes": 295,
-    "comment": "まだねむいやん 🥱",
+    "end": "14:15",
+    "minutes": 395,
+    "comment": "ぼちぼちやん 🙂",
     "sessions": [
       {
         "startDate": "2026-12-29",
@@ -195,6 +195,13 @@
         "end": "09:37",
         "minutes": 295,
         "kind": "main"
+      },
+      {
+        "startDate": "2026-12-29",
+        "start": "12:26",
+        "end": "14:15",
+        "minutes": 100,
+        "kind": "nap"
       }
     ]
   }
