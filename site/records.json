@@ -204,5 +204,22 @@
         "kind": "nap"
       }
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "startDate": "2026-12-31",
+    "start": "04:21",
+    "end": "07:04",
+    "minutes": 155,
+    "comment": "あかんやん 🫠",
+    "sessions": [
+      {
+        "startDate": "2026-12-31",
+        "start": "04:21",
+        "end": "07:04",
+        "minutes": 155,
+        "kind": "main"
+      }
+    ]
   }
 ]
