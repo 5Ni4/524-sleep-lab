@@ -221,5 +221,22 @@
         "kind": "main"
       }
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "startDate": "2027-01-01",
+    "start": "04:14",
+    "end": "10:04",
+    "minutes": 288,
+    "comment": "あかんやん 🫠",
+    "sessions": [
+      {
+        "startDate": "2027-01-01",
+        "start": "04:14",
+        "end": "10:04",
+        "minutes": 288,
+        "kind": "main"
+      }
+    ]
   }
 ]
