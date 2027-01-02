@@ -238,5 +238,22 @@
         "kind": "main"
       }
     ]
+  },
+  {
+    "date": "2027-01-02",
+    "startDate": "2027-01-02",
+    "start": "03:55",
+    "end": "10:35",
+    "minutes": 342,
+    "comment": "まだねむいやん 🥱",
+    "sessions": [
+      {
+        "startDate": "2027-01-02",
+        "start": "03:55",
+        "end": "10:35",
+        "minutes": 342,
+        "kind": "main"
+      }
+    ]
   }
 ]
